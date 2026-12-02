@@ -3,6 +3,7 @@
 ## 2026-12-02 — Owner authorization and initial implementation
 
 - Owner approved PRD V1.0 and explicitly authorized implementation in medissaoui711/IceLab-Pro.
+- Full approved requirements baseline committed at docs/PRD-V1.0.md (the original draft approval status was updated to reflect the owner's approval).
 - Repository metadata verified through the connected GitHub account: public repository, default branch main, write/admin permissions available.
 - Repository was empty before initialization; no pre-existing source files were overwritten.
 - First commit: 98eaa43dbf7deb1d14762e0932b0c37995ea90f1.
@@ -10,7 +11,7 @@
 - Scientific boundaries documented. Initial calculations are limited to deterministic mass balance, scaling and provenance-aware composition; PAC/POD and predictive models are deferred.
 - Added responsive Arabic/English dashboard shell, base styles, TypeScript project configuration and CI workflow.
 - Added initial pure TypeScript calculation module using decimal arithmetic and unit tests for weighted composition, missing data, scaling and mass balance.
-- Added a first-draft PostgreSQL/Drizzle schema covering ingredient composition provenance, versioned ingredient costs, product types, immutable recipe versions, production batches, measurements, quality checks, calculation models, references and audit events. Added a lazy database connection factory; no database credentials or provider have been configured.
+- Added a first-draft PostgreSQL/Drizzle schema covering ingredient composition provenance, versioned ingredient costs, product types, versioned process templates and steps, immutable recipe versions, production batches and actual process steps, measurements, quality checks, calculation models, references and audit events. Added a lazy database connection factory; no database credentials or provider have been configured.
 - Added Zod validation for ingredient and composition input, plus deterministic recipe-cost calculations that refuse to treat missing prices as zero or sum different currencies.
 - Added a University of Guelph published mix-calculation arithmetic reference test. This test is written but not executed.
 - Added initial data-model invariants and GTEC council responsibility routing. No independent council review or food-science specialist review is claimed.
@@ -37,6 +38,7 @@
 | CI workflow | CONFIGURED / RESULT UNVERIFIED | .github/workflows/ci.yml |
 | Dependency lockfile | OPEN | Generate and commit package-lock.json |
 | Database schema | DRAFT COMMITTED / NOT APPLIED | src/db/schema.ts and docs/DATA-MODEL.md |
+| Process template schema | DRAFT COMMITTED / NOT APPLIED | process_templates, process_template_steps and batch_process_steps |
 | Database migrations | NOT STARTED | Generate, review and commit migration SQL after schema checks |
 | Authentication | OPEN | Separate decision required |
 | Hosting / deployment | OPEN | No provider selected |
