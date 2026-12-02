@@ -39,6 +39,13 @@ export const batchStatusEnum = pgEnum("batch_status", [
   "needs_review",
 ]);
 
+export const processStepStatusEnum = pgEnum("process_step_status", [
+  "pending",
+  "completed",
+  "skipped",
+  "needs_review",
+]);
+
 export const qualityOutcomeEnum = pgEnum("quality_outcome", [
   "accepted",
   "rejected",
@@ -181,6 +188,66 @@ export const productTypes = pgTable("product_types", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+export const processTemplates = pgTable(
+  "process_templates",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    key: varchar("key", { length: 80 }).notNull(),
+    versionNo: integer("version_no").notNull(),
+    productTypeId: uuid("product_type_id").references(() => productTypes.id, {
+      onDelete: "set null",
+    }),
+    nameAr: varchar("name_ar", { length: 180 }).notNull(),
+    nameEn: varchar("name_en", { length: 180 }).notNull(),
+    descriptionAr: text("description_ar"),
+    descriptionEn: text("description_en"),
+    sourceReferenceId: uuid("source_reference_id").references(() => referenceSources.id, {
+      onDelete: "set null",
+    }),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("process_templates_key_version_uq").on(table.key, table.versionNo),
+    index("process_templates_product_type_idx").on(table.productTypeId),
+    check("process_templates_version_positive_check", sql.raw("version_no > 0")),
+  ],
+);
+
+export const processTemplateSteps = pgTable(
+  "process_template_steps",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    templateId: uuid("template_id")
+      .notNull()
+      .references(() => processTemplates.id, { onDelete: "cascade" }),
+    stepNo: integer("step_no").notNull(),
+    stepKey: varchar("step_key", { length: 80 }).notNull(),
+    nameAr: varchar("name_ar", { length: 180 }).notNull(),
+    nameEn: varchar("name_en", { length: 180 }).notNull(),
+    instructionAr: text("instruction_ar"),
+    instructionEn: text("instruction_en"),
+    targetTempMinC: numeric("target_temp_min_c", { precision: 8, scale: 3 }),
+    targetTempMaxC: numeric("target_temp_max_c", { precision: 8, scale: 3 }),
+    targetDurationMinSeconds: integer("target_duration_min_seconds"),
+    targetDurationMaxSeconds: integer("target_duration_max_seconds"),
+    conditionNotes: text("condition_notes"),
+    requiresMeasurement: boolean("requires_measurement").notNull().default(false),
+  },
+  (table) => [
+    uniqueIndex("process_template_steps_number_uq").on(table.templateId, table.stepNo),
+    check("process_template_steps_number_positive_check", sql.raw("step_no > 0")),
+    check(
+      "process_template_steps_temperature_range_check",
+      sql.raw("target_temp_min_c IS NULL OR target_temp_max_c IS NULL OR target_temp_min_c <= target_temp_max_c"),
+    ),
+    check(
+      "process_template_steps_duration_range_check",
+      sql.raw("target_duration_min_seconds IS NULL OR target_duration_max_seconds IS NULL OR target_duration_min_seconds <= target_duration_max_seconds"),
+    ),
+  ],
+);
+
 export const recipes = pgTable(
   "recipes",
   {
@@ -213,6 +280,10 @@ export const recipeVersions = pgTable(
       .references(() => recipes.id, { onDelete: "restrict" }),
     versionNo: integer("version_no").notNull(),
     formulaModelVersion: varchar("formula_model_version", { length: 80 }).notNull(),
+    processTemplateId: uuid("process_template_id").references(() => processTemplates.id, {
+      onDelete: "set null",
+    }),
+    processStepsSnapshot: jsonb("process_steps_snapshot").$type<Array<Record<string, string | number | boolean | null>>>(),
     declaredBatchMassG: numeric("declared_batch_mass_g", { precision: 14, scale: 4 }),
     changeSummary: text("change_summary"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -288,6 +359,33 @@ export const productionBatches = pgTable(
     check(
       "production_batches_actual_mass_nonnegative_check",
       sql`${table.actualMassG} IS NULL OR ${table.actualMassG} >= 0`,
+    ),
+  ],
+);
+
+export const batchProcessSteps = pgTable(
+  "batch_process_steps",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    batchId: uuid("batch_id")
+      .notNull()
+      .references(() => productionBatches.id, { onDelete: "cascade" }),
+    stepNo: integer("step_no").notNull(),
+    stepKey: varchar("step_key", { length: 80 }).notNull(),
+    stepSnapshot: jsonb("step_snapshot").$type<Record<string, string | number | boolean | null>>(),
+    status: processStepStatusEnum("status").notNull().default("pending"),
+    actualTemperatureC: numeric("actual_temperature_c", { precision: 8, scale: 3 }),
+    actualDurationSeconds: integer("actual_duration_seconds"),
+    startedAt: timestamp("started_at", { withTimezone: true }),
+    completedAt: timestamp("completed_at", { withTimezone: true }),
+    notes: text("notes"),
+  },
+  (table) => [
+    uniqueIndex("batch_process_steps_number_uq").on(table.batchId, table.stepNo),
+    check("batch_process_steps_number_positive_check", sql.raw("step_no > 0")),
+    check(
+      "batch_process_steps_duration_nonnegative_check",
+      sql.raw("actual_duration_seconds IS NULL OR actual_duration_seconds >= 0"),
     ),
   ],
 );
