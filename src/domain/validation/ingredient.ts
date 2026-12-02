@@ -72,7 +72,7 @@ export const ingredientCostInputSchema = z
     sourceType: z.enum(["supplier", "label", "laboratory", "estimated", "manual"]),
     sourceLabel: z.string().trim().max(240).optional(),
     sourceReferenceId: z.string().uuid().optional(),
-    effectiveDate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/, "Use YYYY-MM-DD").optional(),
+    effectiveDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD").optional(),
     notes: z.string().trim().max(4000).optional(),
   })
   .superRefine((value, context) => {
