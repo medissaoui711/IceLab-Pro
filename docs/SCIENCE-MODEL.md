@@ -84,7 +84,13 @@ The application must distinguish formulation calculations, recorded process obse
 3. US 21 CFR §135.110 is a jurisdiction-specific identity/composition standard for ice cream and frozen custard in the United States. It is not a universal recipe target and must not be applied as a legal rule in other countries:
    - https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol2/xhtml/CFR-2025-title21-vol2-part135.html
 
-## 7. Scientific validation gates
+## 7. Initial reference test vector
+
+The University of Guelph Mix Calculations chapter, Problem 2, provides a 100 kg mix example using cream, skim milk, skim milk powder, sucrose, stabilizer and emulsifier. The rounded ingredient quantities (32.50 kg, 46.65 kg, 5.20 kg, 15.00 kg, 0.50 kg and 0.15 kg) sum to 100 kg. Using the example MSNF values (cream 5.4%, skim milk 9%, skim milk powder 97%, and explicit 0% MSNF for the non-dairy ingredients), the rounded formula yields 10.9975% MSNF. This small difference from the nominal 11% target is consistent with the published quantities being rounded; the test preserves the arithmetic rather than forcing the result to 11%.
+
+This is a reference arithmetic check, not proof that the formulation is optimal or suitable for a particular shop.
+
+## 8. Scientific validation gates
 
 Before a calculation model is enabled in a production-facing screen:
 1. Define the equation and exact unit conventions.
@@ -96,7 +102,7 @@ Before a calculation model is enabled in a production-facing screen:
 7. Record model name, version, source and limitations with each result.
 8. Keep unresolved scientific disagreements visible; do not average conflicting methods.
 
-## 8. Open scientific questions
+## 9. Open scientific questions
 
 - Which local food-safety jurisdiction(s) govern the shop's production?
 - Which ingredient suppliers and product labels will populate the first library?
