@@ -7,7 +7,8 @@
 - Repository metadata verified through the connected GitHub account: public repository, default branch main, write/admin permissions available.
 - Repository was empty before initialization; no pre-existing source files were overwritten.
 - First commit: 98eaa43dbf7deb1d14762e0932b0c37995ea90f1.
-- Technology comparison recorded in ADR-001. Selected for MVP: Next.js App Router, TypeScript, PostgreSQL, Drizzle ORM, Zod, Decimal.js and Vitest. Hosting, authentication and managed database provider remain undecided.
+- Technology comparison recorded in ADR-001. Selected for MVP: Next.js App Router, TypeScript, PostgreSQL, Drizzle ORM, Zod, Decimal.js and Vitest. Hosting and managed database provider remain undecided.
+- Authentication alternatives compared in ADR-002. Better Auth + Drizzle is proposed, but remains unimplemented pending security review and owner confirmation.
 - Scientific boundaries documented. Initial calculations are limited to deterministic mass balance, scaling and provenance-aware composition; PAC/POD and predictive models are deferred.
 - Added responsive Arabic/English dashboard shell, base styles, TypeScript project configuration and CI workflow.
 - Added initial pure TypeScript calculation module using decimal arithmetic and unit tests for weighted composition, missing data, scaling and mass balance.
