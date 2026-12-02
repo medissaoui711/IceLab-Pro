@@ -19,15 +19,35 @@
 
 ## Initial delivery scope
 
-The MVP foundation focuses on ingredient records, product types, recipe formulation, deterministic composition calculations, scaling, recipe versioning, production batches and basic reports. Advanced PAC/POD, freezing-point prediction, texture/melting prediction and AI assistance remain later phases until their models and validation evidence are documented.
+The MVP foundation includes a responsive dashboard shell and an initial deterministic calculation module for recipe mass balance, scaling and provenance-aware weighted composition. Ingredient persistence, recipe editing/versioning, production batches, authentication and reporting are still under implementation.
 
-## Engineering status
+Advanced PAC/POD, freezing-point prediction, texture/melting prediction and AI assistance remain later phases until their models and validation evidence are documented.
 
-The repository was verified as empty before the first commit. Implementation is being initialized from the approved PRD. See `docs/` for architecture decisions, scientific model boundaries, and the execution log.
+## Technology baseline
+
+The initial application stack is recorded in docs/ADR/ADR-001-technology-stack.md:
+- Next.js App Router and TypeScript
+- PostgreSQL and Drizzle ORM (database integration is not yet implemented)
+- Zod validation
+- Decimal arithmetic and Vitest
+
+Hosting, authentication provider and managed database provider remain undecided. No paid infrastructure has been selected.
 
 ## Local development
 
-The exact commands will be documented after the application scaffold and dependency lockfile are committed. Do not add production secrets to the repository. Use `.env.example` as the variable contract.
+Requirements: Node.js 22 or later and npm.
+
+1. Install dependencies: `npm install`
+2. Start development server: `npm run dev`
+3. Run tests: `npm test`
+4. Run lint: `npm run lint`
+5. Build: `npm run build`
+
+A package lockfile must be generated and committed during the first reproducible local/CI dependency installation. Do not add production secrets to the repository. Use .env.example as the variable contract.
+
+## Scientific model
+
+See docs/SCIENCE-MODEL.md. A missing ingredient property is treated as unknown, not zero. No PAC/POD or food-safety result is enabled as a validated prediction at this stage.
 
 ## Governance
 
