@@ -11,6 +11,7 @@
 
 - [Owner-approved PRD V1.0](docs/PRD-V1.0.md)
 - [Technology decision ADR-001](docs/ADR/ADR-001-technology-stack.md)
+- [Authentication proposal ADR-002](docs/ADR/ADR-002-authentication.md)
 - [Scientific model boundaries](docs/SCIENCE-MODEL.md)
 - [Initial data model](docs/DATA-MODEL.md)
 - [Implementation roadmap](docs/ROADMAP.md)
