@@ -128,7 +128,11 @@ export const ingredientCompositions = pgTable(
         AND (${table.sugarsPct} IS NULL OR ${table.sugarsPct} BETWEEN 0 AND 100)
         AND (${table.waterPct} IS NULL OR ${table.waterPct} BETWEEN 0 AND 100)
         AND (${table.totalSolidsPct} IS NULL OR ${table.totalSolidsPct} BETWEEN 0 AND 100)
-        AND (${table.msnfPct} IS NULL OR ${table.msnfPct} BETWEEN 0 AND 100)`,
+        AND (${table.msnfPct} IS NULL OR ${table.msnfPct} BETWEEN 0 AND 100)
+        AND (${table.lactosePct} IS NULL OR ${table.lactosePct} BETWEEN 0 AND 100)
+        AND (${table.sucrosePct} IS NULL OR ${table.sucrosePct} BETWEEN 0 AND 100)
+        AND (${table.glucosePct} IS NULL OR ${table.glucosePct} BETWEEN 0 AND 100)
+        AND (${table.fructosePct} IS NULL OR ${table.fructosePct} BETWEEN 0 AND 100)`,
     ),
     check("ingredient_compositions_version_positive_check", sql`${table.versionNo} > 0`),
   ],
