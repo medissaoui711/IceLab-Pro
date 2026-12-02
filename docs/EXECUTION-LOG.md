@@ -1,28 +1,36 @@
 # IceLab Pro — Execution log
 
-## 2026-12-02 — Authorization and repository baseline
+## 2026-12-02 — Owner authorization and initial implementation
 
 - Owner approved PRD V1.0 and explicitly authorized implementation in medissaoui711/IceLab-Pro.
 - Repository metadata verified through the connected GitHub account: public repository, default branch main, write/admin permissions available.
 - Repository was empty before initialization; no pre-existing source files were overwritten.
-- Initial repository README committed as 98eaa43dbf7deb1d14762e0932b0c37995ea90f1.
-- Initial technology comparison recorded in ADR-001. Selected for MVP: Next.js App Router, TypeScript, PostgreSQL, Drizzle ORM, Zod and Vitest. Hosting, authentication and managed database provider remain undecided.
-- Scientific boundaries documented. MVP calculations are limited to deterministic mass balance, scaling and provenance-aware composition; PAC/POD and predictive models are deferred.
-- No deployment, paid service, provider account, external integration or production database has been created.
-- No application build or tests have been executed yet; GitHub repository file writes alone are not execution evidence.
+- First commit: 98eaa43dbf7deb1d14762e0932b0c37995ea90f1.
+- Technology comparison recorded in ADR-001. Selected for MVP: Next.js App Router, TypeScript, PostgreSQL, Drizzle ORM, Zod, Decimal.js and Vitest. Hosting, authentication and managed database provider remain undecided.
+- Scientific boundaries documented. Initial calculations are limited to deterministic mass balance, scaling and provenance-aware composition; PAC/POD and predictive models are deferred.
+- Added responsive Arabic/English dashboard shell, base styles, TypeScript project configuration and CI workflow.
+- Added initial pure TypeScript calculation module using decimal arithmetic and unit tests for weighted composition, missing data, scaling and mass balance.
+- The calculation module and tests are committed, but tests have NOT yet been executed in an available runtime.
+- GitHub Actions workflow is configured to run install, lint, unit tests and production build. A verified workflow-run result is not yet available.
+- The repository does not yet contain a package lockfile. Reproducible dependency installation is an outstanding task.
+- No application database, authentication, production persistence, deployment, paid service, external integration or AI provider has been activated.
+- The local container could not clone GitHub because network name resolution was unavailable. GitHub file writes and reads succeeded; this is not equivalent to running the application.
 
 ## Verification ledger
 
 | Item | Status | Evidence / next action |
 |---|---|---|
 | PRD owner approval | APPROVED | Explicit owner authorization in project conversation |
-| GitHub repository access | VERIFIED | Repository search result and successful first commit |
+| GitHub repository access | VERIFIED | Repository metadata and successful commits |
 | Empty baseline | VERIFIED | Initial file fetches returned repository-empty responses before first commit |
 | Technology comparison | DOCUMENTED | ADR-001 |
 | Scientific calculation boundaries | DOCUMENTED | SCIENCE-MODEL.md |
-| Application scaffold | NOT STARTED | Next implementation step |
-| Calculation tests | NOT STARTED | Add test vectors and run CI |
-| Database schema/migrations | NOT STARTED | Implement after domain model review |
+| Responsive dashboard shell | COMMITTED / NOT RUNTIME-VERIFIED | app/page.tsx and app/globals.css |
+| Calculation module | COMMITTED / NOT RUNTIME-VERIFIED | src/domain/calculations/composition.ts |
+| Unit tests | WRITTEN / NOT EXECUTED | composition.test.ts |
+| CI workflow | CONFIGURED / RESULT UNVERIFIED | .github/workflows/ci.yml |
+| Dependency lockfile | OPEN | Generate and commit package-lock.json |
+| Database schema/migrations | NOT STARTED | Implement after data model |
 | Authentication | OPEN | Separate decision required |
 | Hosting / deployment | OPEN | No provider selected |
 | Backup/restore | OPEN | Design and test before production use |
