@@ -16,7 +16,9 @@
 | recipes | Recipe identity, product class, flavor and lifecycle status | Recipe identity is separate from recipe content |
 | recipe_versions | Immutable formulation snapshots and calculation-model version | A change creates a new version; historical versions remain available |
 | recipe_version_ingredients | Ingredient lines, quantity, composition snapshot and cost snapshot | Recipe version retains the ingredient facts used at calculation time |
+| process_templates and process_template_steps | Versioned process instructions with optional product-specific temperature/time ranges | No universal process temperature or time is assumed |
 | production_batches | Actual production run linked to one recipe version | Batch cannot silently follow the recipe's latest version |
+| batch_process_steps | Actual step completion, temperature, duration and notes | Actual observations are stored separately from planned template instructions |
 | batch_ingredients | Planned and actual quantities plus composition snapshot | Actual production records are separate from planned recipe data |
 | batch_measurements | Temperature, time and other measured process observations | Every measurement has a unit and timestamp |
 | quality_checks | Sensory/quality outcome and evidence | Quality outcome does not mean food-safety certification |
