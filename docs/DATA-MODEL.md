@@ -23,6 +23,7 @@
 | batch_measurements | Temperature, time and other measured process observations | Every measurement has a unit and timestamp |
 | quality_checks | Sensory/quality outcome and evidence | Quality outcome does not mean food-safety certification |
 | calculation_models | Versioned scientific method, parameters, source and limitations | Only reviewed models may be marked validated |
+| calculation_results | Input snapshots and outputs linked to a specific calculation model version | Results retain their inputs, completeness state and limitations for later audit |
 | audit_events | Record of material changes and actions | Application services must append events for material changes |
 
 ## Persistence rules
