@@ -10,6 +10,7 @@
 |---|---|---|
 | ingredients | Canonical ingredient identity, bilingual names, category, allergens and functional properties | Ingredient identity is not overwritten by a composition update |
 | ingredient_compositions | Versioned composition facts with source type, reference and effective date | Missing values remain NULL; a new composition revision gets a new version |
+| ingredient_costs | Versioned ingredient cost per kg, currency, effective date and source | Currency is explicit; a new price revision does not rewrite old recipe costs |
 | reference_sources | Traceable supplier, label, laboratory or scientific references | References are retained rather than copied into untraceable free text only |
 | product_types | Product categories and configurable target ranges | Target ranges must retain their reference and are not universal defaults |
 | recipes | Recipe identity, product class, flavor and lifecycle status | Recipe identity is separate from recipe content |
