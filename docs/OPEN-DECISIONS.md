@@ -2,7 +2,7 @@
 
 | ID | Decision | Current state | Required evidence / owner input |
 |---|---|---|---|
-| OD-001 | Owner authentication and session strategy | OPEN | Compare security model, recovery, rate limiting and operational burden; AIDE proposes, owner approves |
+| OD-001 | Owner authentication and session strategy | PROPOSED — Better Auth + Drizzle | See ADR-002; complete security review, bootstrap/recovery design and owner confirmation before activation |
 | OD-002 | Hosting provider | OPEN | Compare Node.js runtime support, region, cost, data location, portability and backup capabilities |
 | OD-003 | Managed PostgreSQL provider | OPEN | Compare availability, backup/restore, access controls, region and export portability |
 | OD-004 | Backup destination and retention | OPEN | Define recovery point/time objectives, encrypted exports and restore test |
