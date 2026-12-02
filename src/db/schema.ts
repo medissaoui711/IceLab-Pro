@@ -31,6 +31,12 @@ export const recipeStatusEnum = pgEnum("recipe_status", [
   "archived",
 ]);
 
+export const recipeVersionStatusEnum = pgEnum("recipe_version_status", [
+  "draft",
+  "approved",
+  "superseded",
+]);
+
 export const batchStatusEnum = pgEnum("batch_status", [
   "planned",
   "in_progress",
@@ -280,6 +286,8 @@ export const recipeVersions = pgTable(
       .references(() => recipes.id, { onDelete: "restrict" }),
     versionNo: integer("version_no").notNull(),
     formulaModelVersion: varchar("formula_model_version", { length: 80 }).notNull(),
+    status: recipeVersionStatusEnum("status").notNull().default("draft"),
+    approvedAt: timestamp("approved_at", { withTimezone: true }),
     processTemplateId: uuid("process_template_id").references(() => processTemplates.id, {
       onDelete: "set null",
     }),
@@ -290,6 +298,9 @@ export const recipeVersions = pgTable(
   },
   (table) => [
     uniqueIndex("recipe_versions_number_uq").on(table.recipeId, table.versionNo),
+    uniqueIndex("recipe_versions_one_approved_per_recipe_uq")
+      .on(table.recipeId)
+      .where(sql.raw("status = 'approved'")),
     index("recipe_versions_recipe_idx").on(table.recipeId),
     check("recipe_versions_number_positive_check", sql`${table.versionNo} > 0`),
     check(
