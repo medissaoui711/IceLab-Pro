@@ -8,6 +8,7 @@ const modules = [
     title: "مكتبة المكونات",
     subtitle: "Ingredient Library",
     description: "سجل المكونات وخصائصها وتركيباتها ومصادر بياناتها.",
+    descriptionEn: "Maintain ingredients, their composition and source evidence.",
     status: "قيد البناء",
     icon: "◈",
   },
@@ -16,6 +17,7 @@ const modules = [
     title: "مصمم التركيبات",
     subtitle: "Recipe Designer",
     description: "أنشئ وصفاتك، ووازن المكونات، وحلل التركيبة.",
+    descriptionEn: "Create recipes, balance ingredients and analyze formulations.",
     status: "قيد البناء",
     icon: "⌘",
   },
@@ -24,6 +26,7 @@ const modules = [
     title: "المختبر الحسابي",
     subtitle: "Calculation Engine",
     description: "حسابات حتمية قابلة للتحقق مع إظهار نقص البيانات.",
+    descriptionEn: "Deterministic calculations with explicit missing-data reporting.",
     status: "النواة الأولية",
     icon: "∑",
   },
@@ -32,6 +35,7 @@ const modules = [
     title: "دفعات الإنتاج",
     subtitle: "Production Batches",
     description: "اربط كل دفعة بإصدار الوصفة وسجل القياسات الفعلية.",
+    descriptionEn: "Link each batch to an immutable recipe version and actual readings.",
     status: "مخطط",
     icon: "▤",
   },
@@ -40,6 +44,7 @@ const modules = [
     title: "الجودة والتجارب",
     subtitle: "Quality & Experiments",
     description: "وثّق نتائج الفحص والتقييم الحسي ومقارنات التجارب.",
+    descriptionEn: "Record quality checks, sensory scores and experiment comparisons.",
     status: "مخطط",
     icon: "◎",
   },
@@ -48,6 +53,7 @@ const modules = [
     title: "التقارير",
     subtitle: "Reports",
     description: "تقارير الوصفات والتركيبات والدفعات والتكلفة.",
+    descriptionEn: "Generate recipe, formulation, batch and cost reports.",
     status: "مخطط",
     icon: "▥",
   },
@@ -79,7 +85,7 @@ export default function HomePage() {
           <div className="private-note">
             <span className="lock-icon">◇</span>
             <strong>{isArabic ? "مختبرك الخاص" : "Your private lab"}</strong>
-            <p>{isArabic ? "وصفاتك وبياناتك تبقى ضمن مساحة عملك." : "Your recipes and data stay in your workspace."}</p>
+            <p>{isArabic ? "سيتم تفعيل حماية البيانات قبل حفظ الوصفات الفعلية." : "Data protection will be enabled before real recipes are stored."}</p>
           </div>
           <div className="sidebar-version">ICE LAB PRO · V0.1.0</div>
         </div>
@@ -150,7 +156,7 @@ export default function HomePage() {
                   </div>
                   <h3>{isArabic ? module.title : module.subtitle}</h3>
                   <div className="module-subtitle">{isArabic ? module.subtitle : module.title}</div>
-                  <p>{module.description}</p>
+                  <p>{isArabic ? module.description : module.descriptionEn}</p>
                   <div className="module-footer">
                     <span className="module-status"><i />{isArabic ? module.status : module.status === "قيد البناء" ? "In progress" : module.status === "النواة الأولية" ? "Initial core" : "Planned"}</span>
                     <span className="module-arrow">↗</span>
