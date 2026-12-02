@@ -119,18 +119,18 @@ export const ingredientCompositions = pgTable(
       table.versionNo,
     ),
     index("ingredient_compositions_ingredient_idx").on(table.ingredientId),
-    check("ingredient_compositions_basis_100g_check", sql`${"${table.basisMassG}"} = 100`),
+    check("ingredient_compositions_basis_100g_check", sql`${table.basisMassG} = 100`),
     check(
       "ingredient_compositions_percentages_check",
-      sql`(${ "${table.fatPct}" } IS NULL OR ${ "${table.fatPct}" } BETWEEN 0 AND 100)
-        AND (${ "${table.proteinPct}" } IS NULL OR ${ "${table.proteinPct}" } BETWEEN 0 AND 100)
-        AND (${ "${table.carbohydratePct}" } IS NULL OR ${ "${table.carbohydratePct}" } BETWEEN 0 AND 100)
-        AND (${ "${table.sugarsPct}" } IS NULL OR ${ "${table.sugarsPct}" } BETWEEN 0 AND 100)
-        AND (${ "${table.waterPct}" } IS NULL OR ${ "${table.waterPct}" } BETWEEN 0 AND 100)
-        AND (${ "${table.totalSolidsPct}" } IS NULL OR ${ "${table.totalSolidsPct}" } BETWEEN 0 AND 100)
-        AND (${ "${table.msnfPct}" } IS NULL OR ${ "${table.msnfPct}" } BETWEEN 0 AND 100)`,
+      sql`(${table.fatPct} IS NULL OR ${table.fatPct} BETWEEN 0 AND 100)
+        AND (${table.proteinPct} IS NULL OR ${table.proteinPct} BETWEEN 0 AND 100)
+        AND (${table.carbohydratePct} IS NULL OR ${table.carbohydratePct} BETWEEN 0 AND 100)
+        AND (${table.sugarsPct} IS NULL OR ${table.sugarsPct} BETWEEN 0 AND 100)
+        AND (${table.waterPct} IS NULL OR ${table.waterPct} BETWEEN 0 AND 100)
+        AND (${table.totalSolidsPct} IS NULL OR ${table.totalSolidsPct} BETWEEN 0 AND 100)
+        AND (${table.msnfPct} IS NULL OR ${table.msnfPct} BETWEEN 0 AND 100)`,
     ),
-    check("ingredient_compositions_version_positive_check", sql`${"${table.versionNo}"} > 0`),
+    check("ingredient_compositions_version_positive_check", sql`${table.versionNo} > 0`),
   ],
 );
 
@@ -188,10 +188,10 @@ export const recipeVersions = pgTable(
   (table) => [
     uniqueIndex("recipe_versions_number_uq").on(table.recipeId, table.versionNo),
     index("recipe_versions_recipe_idx").on(table.recipeId),
-    check("recipe_versions_number_positive_check", sql`${"${table.versionNo}"} > 0`),
+    check("recipe_versions_number_positive_check", sql`${table.versionNo} > 0`),
     check(
       "recipe_versions_batch_mass_positive_check",
-      sql`${"${table.declaredBatchMassG}"} IS NULL OR ${"${table.declaredBatchMassG}"} > 0`,
+      sql`${table.declaredBatchMassG} IS NULL OR ${table.declaredBatchMassG} > 0`,
     ),
   ],
 );
@@ -227,8 +227,8 @@ export const recipeVersionIngredients = pgTable(
       table.lineNo,
     ),
     index("recipe_version_ingredients_recipe_idx").on(table.recipeVersionId),
-    check("recipe_version_ingredients_quantity_positive_check", sql`${"${table.quantityG}"} > 0`),
-    check("recipe_version_ingredients_line_positive_check", sql`${"${table.lineNo}"} > 0`),
+    check("recipe_version_ingredients_quantity_positive_check", sql`${table.quantityG} > 0`),
+    check("recipe_version_ingredients_line_positive_check", sql`${table.lineNo} > 0`),
   ],
 );
 
@@ -252,10 +252,10 @@ export const productionBatches = pgTable(
     index("production_batches_recipe_version_idx").on(table.recipeVersionId),
     index("production_batches_date_idx").on(table.productionDate),
     index("production_batches_status_idx").on(table.status),
-    check("production_batches_planned_mass_positive_check", sql`${"${table.plannedMassG}"} > 0`),
+    check("production_batches_planned_mass_positive_check", sql`${table.plannedMassG} > 0`),
     check(
       "production_batches_actual_mass_nonnegative_check",
-      sql`${"${table.actualMassG}"} IS NULL OR ${"${table.actualMassG}"} >= 0`,
+      sql`${table.actualMassG} IS NULL OR ${table.actualMassG} >= 0`,
     ),
   ],
 );
@@ -277,10 +277,10 @@ export const batchIngredients = pgTable(
   },
   (table) => [
     index("batch_ingredients_batch_idx").on(table.batchId),
-    check("batch_ingredients_planned_quantity_positive_check", sql`${"${table.plannedQuantityG}"} > 0`),
+    check("batch_ingredients_planned_quantity_positive_check", sql`${table.plannedQuantityG} > 0`),
     check(
       "batch_ingredients_actual_quantity_nonnegative_check",
-      sql`${"${table.actualQuantityG}"} IS NULL OR ${"${table.actualQuantityG}"} >= 0`,
+      sql`${table.actualQuantityG} IS NULL OR ${table.actualQuantityG} >= 0`,
     ),
   ],
 );
@@ -317,7 +317,7 @@ export const qualityChecks = pgTable(
   },
   (table) => [
     index("quality_checks_batch_idx").on(table.batchId),
-    check("quality_checks_score_range_check", sql`${"${table.score}"} IS NULL OR ${"${table.score}"} BETWEEN 0 AND 100`),
+    check("quality_checks_score_range_check", sql`${table.score} IS NULL OR ${table.score} BETWEEN 0 AND 100`),
   ],
 );
 
