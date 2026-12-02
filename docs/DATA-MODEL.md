@@ -38,7 +38,7 @@
 ## Known gaps before production
 
 - Owner authentication/session model and authorization guard
-- DB-level CHECK constraints for percentage ranges and positive quantities
+- Complete review of DB-level CHECK constraints and integration tests (initial range/positive-quantity checks are present in the Drizzle schema)
 - Migration SQL and migration journal
 - Backup, restore and integrity verification
 - Currency and unit conversion policy
