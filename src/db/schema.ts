@@ -58,6 +58,12 @@ export const qualityOutcomeEnum = pgEnum("quality_outcome", [
   "needs_review",
 ]);
 
+export const calculationResultStatusEnum = pgEnum("calculation_result_status", [
+  "complete",
+  "incomplete",
+  "invalid",
+]);
+
 export const calculationModelStatusEnum = pgEnum("calculation_model_status", [
   "draft",
   "validated",
@@ -479,6 +485,29 @@ export const calculationModels = pgTable(
   },
   (table) => [
     uniqueIndex("calculation_models_key_version_uq").on(table.modelKey, table.version),
+  ],
+);
+
+export const calculationResults = pgTable(
+  "calculation_results",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    modelId: uuid("model_id")
+      .notNull()
+      .references(() => calculationModels.id, { onDelete: "restrict" }),
+    entityType: varchar("entity_type", { length: 80 }).notNull(),
+    entityId: uuid("entity_id").notNull(),
+    resultType: varchar("result_type", { length: 100 }).notNull(),
+    status: calculationResultStatusEnum("status").notNull(),
+    inputSnapshot: jsonb("input_snapshot").$type<Record<string, unknown>>().notNull(),
+    resultPayload: jsonb("result_payload").$type<Record<string, unknown>>().notNull(),
+    limitations: text("limitations"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("calculation_results_entity_idx").on(table.entityType, table.entityId),
+    index("calculation_results_model_idx").on(table.modelId),
+    index("calculation_results_created_idx").on(table.createdAt),
   ],
 );
 
