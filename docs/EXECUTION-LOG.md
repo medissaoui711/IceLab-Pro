@@ -10,7 +10,9 @@
 - Scientific boundaries documented. Initial calculations are limited to deterministic mass balance, scaling and provenance-aware composition; PAC/POD and predictive models are deferred.
 - Added responsive Arabic/English dashboard shell, base styles, TypeScript project configuration and CI workflow.
 - Added initial pure TypeScript calculation module using decimal arithmetic and unit tests for weighted composition, missing data, scaling and mass balance.
-- Added a first-draft PostgreSQL/Drizzle schema covering ingredient composition provenance, product types, immutable recipe versions, production batches, measurements, quality checks, calculation models, references and audit events. Added a lazy database connection factory; no database credentials or provider have been configured.
+- Added a first-draft PostgreSQL/Drizzle schema covering ingredient composition provenance, versioned ingredient costs, product types, immutable recipe versions, production batches, measurements, quality checks, calculation models, references and audit events. Added a lazy database connection factory; no database credentials or provider have been configured.
+- Added Zod validation for ingredient and composition input, plus deterministic recipe-cost calculations that refuse to treat missing prices as zero or sum different currencies.
+- Added a University of Guelph published mix-calculation arithmetic reference test. This test is written but not executed.
 - Added initial data-model invariants and GTEC council responsibility routing. No independent council review or food-science specialist review is claimed.
 - The calculation module and tests are committed, but tests have NOT yet been executed in an available runtime.
 - GitHub Actions workflow is configured to run install, lint, unit tests and production build. A verified workflow-run result is not yet available.
@@ -28,7 +30,9 @@
 | Technology comparison | DOCUMENTED | ADR-001 |
 | Scientific calculation boundaries | DOCUMENTED | SCIENCE-MODEL.md |
 | Responsive dashboard shell | COMMITTED / NOT RUNTIME-VERIFIED | app/page.tsx and app/globals.css |
-| Calculation module | COMMITTED / NOT RUNTIME-VERIFIED | src/domain/calculations/composition.ts |
+| Calculation modules | COMMITTED / NOT RUNTIME-VERIFIED | composition.ts and cost.ts |
+| Ingredient validation | COMMITTED / NOT RUNTIME-VERIFIED | src/domain/validation/ingredient.ts |
+| Published reference test | WRITTEN / NOT EXECUTED | reference-cases.test.ts |
 | Unit tests | WRITTEN / NOT EXECUTED | composition.test.ts |
 | CI workflow | CONFIGURED / RESULT UNVERIFIED | .github/workflows/ci.yml |
 | Dependency lockfile | OPEN | Generate and commit package-lock.json |
